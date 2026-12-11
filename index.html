@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#17171d">
+  <meta name="description" content="NEXUS — il tuo spazio personale di conoscenza">
+  <title>NEXUS</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/nexus.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand"><div class="brand-mark">N</div><div><strong>NEXUS</strong><small>PERSONAL KNOWLEDGE</small></div></div>
+      <div class="vault-row"><span class="vault-dot"></span><span>PERSONAL VAULT</span><button class="icon-btn" id="settingsBtn" title="Impostazioni">⚙</button></div>
+      <div class="side-actions">
+        <button class="side-action active" data-view="notes">▤ <span>Note</span></button>
+        <button class="side-action" data-view="documents">▧ <span>Documents</span></button>
+        <button class="side-action" data-view="graph">◉ <span>Grafo</span></button>
+      </div>
+      <div class="section-head"><span>WORKSPACE</span><button class="tiny-btn" id="newFolderBtn" title="Nuova cartella">＋</button></div>
+      <div id="folderList" class="folder-list"></div>
+      <div class="section-head notes-head"><span>NOTE</span><button class="tiny-btn" id="newNoteBtn" title="Nuova nota">＋</button></div>
+      <div class="search-wrap"><span>⌕</span><input id="searchInput" placeholder="Cerca note..." autocomplete="off"></div>
+      <div id="noteList" class="note-list"></div>
+      <div class="sidebar-bottom">
+        <div class="sync-state"><span class="status-dot"></span><span id="storageStatus">Salvataggio locale attivo</span></div>
+        <div class="bottom-actions">
+          <button id="importBtn">⇧ Importa</button><button id="exportAllBtn">⇩ Esporta</button>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="icon-btn mobile-menu" id="menuBtn" aria-label="Apri menu">☰</button>
+        <div class="breadcrumbs"><span>PERSONAL VAULT</span><b>/</b><span id="crumbFolder">Dashboard</span></div>
+        <div class="top-actions">
+          <button class="top-btn" id="previewToggle">Anteprima</button>
+          <button class="top-btn" id="exportNoteBtn">Esporta .md</button>
+          <button class="primary-btn" id="createTopBtn">＋ Nuova nota</button>
+        </div>
+      </header>
+
+      <section id="welcome" class="welcome">
+        <div class="welcome-mark">N</div>
+        <p class="eyebrow">YOUR PERSONAL KNOWLEDGE SPACE</p>
+        <h1>Le idee prendono<br><em>connessioni.</em></h1>
+        <p class="welcome-copy">Uno spazio ordinato per pensare, studiare, progettare e collegare ciò che impari.</p>
+        <div class="welcome-grid">
+          <button class="welcome-card" id="welcomeNew"><span>＋</span><strong>Crea una nota</strong><small>Inizia a scrivere un'idea</small></button>
+          <button class="welcome-card" id="welcomeImport"><span>⇧</span><strong>Importa Markdown</strong><small>Porta qui i tuoi appunti</small></button>
+        </div>
+        <div class="welcome-tip">Suggerimento: collega le note scrivendo <code>[[Nome della nota]]</code>.</div>
+      </section>
+
+      <section id="editorView" class="editor-view hidden">
+        <div class="note-heading">
+          <input id="noteTitle" class="title-input" placeholder="Titolo della nota">
+          <div class="note-meta"><span id="noteFolderLabel">Senza cartella</span><span>·</span><span id="updatedLabel">Modifiche salvate</span></div>
+        </div>
+        <div class="editor-toolbar">
+          <div class="format-tools">
+            <button data-insert="**testo**" title="Grassetto"><b>B</b></button>
+            <button data-insert="*testo*" title="Corsivo"><i>I</i></button>
+            <button data-insert="## Titolo" title="Titolo">H</button>
+            <button data-insert="- Elemento" title="Elenco">☷</button>
+            <button data-insert="> Citazione" title="Citazione">❞</button>
+            <button data-insert="[[Nome nota]]" title="Collegamento">↗</button>
+            <button data-insert="`codice`" title="Codice">&lt;/&gt;</button>
+          </div>
+          <div class="editor-mode"><button class="mode-btn selected" id="editMode">Modifica</button><button class="mode-btn" id="readMode">Lettura</button></div>
+        </div>
+        <div class="workspace">
+          <textarea id="markdownEditor" spellcheck="false" placeholder="Inizia a scrivere in Markdown..."></textarea>
+          <article id="markdownPreview" class="markdown-preview hidden"></article>
+        </div>
+        <div class="note-footer">
+          <div id="tagLine" class="tag-line"></div>
+          <div class="footer-right"><span id="wordCount">0 parole</span><button class="danger-link" id="deleteNoteBtn">Elimina nota</button></div>
+        </div>
+        <div class="linked-panel"><div class="linked-title">COLLEGAMENTI IN ENTRATA</div><div id="backlinks" class="backlinks">Nessun collegamento in entrata.</div></div>
+      </section>
+
+      <section id="documentsView" class="documents-view hidden">
+        <div class="documents-header">
+          <div><p class="eyebrow">DOCUMENT LIBRARY</p><h2>Documents</h2><p>PDF e materiali collegati alle tue note.</p></div>
+          <button class="primary-btn" id="addPdfBtn">＋ Importa PDF</button>
+        </div>
+        <div class="documents-layout">
+          <aside class="documents-list-panel">
+            <div class="documents-search"><span>⌕</span><input id="documentSearch" placeholder="Cerca documenti..." autocomplete="off"></div>
+            <div class="document-filter-row"><select id="subjectFilter"><option value="All">Tutte le materie</option></select><span id="documentCount">0 documenti</span></div>
+            <div id="documentList" class="document-list"><div class="documents-empty">Nessun PDF importato.</div></div>
+          </aside>
+          <section id="documentDetail" class="document-detail">
+            <div class="document-placeholder"><div class="placeholder-icon">▤</div><h3>La tua libreria documenti</h3><p>Importa un PDF per visualizzarlo, classificarlo e collegarlo alle note.</p><button class="secondary-btn" id="emptyAddPdf">Importa il primo PDF</button></div>
+          </section>
+        </div>
+      </section>
+
+      <section id="graphView" class="graph-view hidden">
+        <div class="graph-header"><div><p class="eyebrow">KNOWLEDGE MAP</p><h2>Grafo delle conoscenze</h2><p>Le note collegate appariranno qui.</p></div><span id="graphCount" class="count-pill">0 note</span></div>
+        <div id="graphCanvas" class="graph-canvas"><div class="graph-empty">Crea note e collegale usando <code>[[collegamenti]]</code>.</div></div>
+      </section>
+    </main>
+  </div>
+  <input type="file" id="fileInput" accept=".md,.markdown,text/markdown" multiple hidden>
+  <input type="file" id="pdfInput" accept="application/pdf,.pdf" multiple hidden>
+  <div id="toast" class="toast"></div>
+  <script src="app.js"></script>
+</body>
+</html>

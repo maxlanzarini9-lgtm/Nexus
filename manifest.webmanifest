@@ -1,0 +1,19 @@
+{
+  "name": "NEXUS — Personal Knowledge",
+  "short_name": "NEXUS",
+  "description": "Il tuo spazio personale di conoscenza",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#17171d",
+  "theme_color": "#17171d",
+  "lang": "it",
+  "icons": [
+    {
+      "src": "icons/nexus.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
